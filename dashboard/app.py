@@ -223,7 +223,7 @@ def main() -> None:
             if selected_cond == "clean"
             else f"-{best_cond_drop:.1f} pp ({best_cond['experiment_name']})"
         ),
-        delta_color="off" if selected_cond == "clean" else ("normal" if best_cond_drop <= 5.0 else "inverse"),
+        delta_color="off" if selected_cond == "clean" else "normal",
     )
     kpi4.metric(
         "Dataset Samples",
