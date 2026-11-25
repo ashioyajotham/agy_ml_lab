@@ -1,0 +1,152 @@
+{
+  "run_id": "20261125_200602_augmented_mlp_3a0f8f",
+  "timestamp_utc": "2026-11-25T20:06:02.021401Z",
+  "experiment_name": "augmented_mlp",
+  "model_type": "mlp",
+  "config_path": "configs/augmented_mlp.yaml",
+  "config_hash": "sha256:332c46df974a4b862bca9d96b13d3cc47a976fcb4b48c1af02443c6a28f9d303",
+  "git_commit": "03e25e1",
+  "git_dirty": false,
+  "python_version": "3.12.14",
+  "seed": 42,
+  "split_evaluated": "val",
+  "split_fingerprint": "sha256:f0a22851de186709b89d9968a772cd3390a6b446ad02453c28534905ce2c7094",
+  "eval_protocol_hash": "sha256:a0b2d9484aa7d58750e5e3a5c062db330fc3b2590f45eb2d6277514b59fca4d7",
+  "status": "completed",
+  "error_message": null,
+  "hypothesis": "Training the PyTorch MLP on deterministically augmented training copies (mild rotation, subpixel shift, Gaussian noise, contrast jitter, and partial occlusion) with stronger weight decay and dropout within the same 15s budget will substantially reduce accuracy degradation under distribution shifts while preserving strong clean validation performance.",
+  "hyperparameters": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "lr": 0.002,
+    "weight_decay": 0.002,
+    "batch_size": 64,
+    "epochs": 45
+  },
+  "augmentation": {
+    "enabled": true,
+    "copies": 3,
+    "noise_sigma": 1.5,
+    "max_angle_deg": 20.0,
+    "max_shift_px": 0.6,
+    "occlusion_prob": 0.3,
+    "occlusion_patch_size": 2,
+    "contrast_range": [
+      0.75,
+      1.15
+    ],
+    "brightness_range": [
+      -0.5,
+      1.5
+    ]
+  },
+  "compute_budget_seconds": 15.0,
+  "training_time_seconds": 1.3669,
+  "inference_latency_ms_per_sample": 0.000464,
+  "metrics": {
+    "accuracy": 0.972145,
+    "macro_f1": 0.972286,
+    "weighted_f1": 0.972333,
+    "log_loss": 0.151181
+  },
+  "robustness": {
+    "clean": {
+      "label": "Clean",
+      "category": "clean",
+      "severity": "none",
+      "accuracy": 0.972145,
+      "macro_f1": 0.972286,
+      "accuracy_drop_pp": 0.0,
+      "num_errors": 10
+    },
+    "gaussian_noise_mild": {
+      "label": "Mild Noise",
+      "category": "noise",
+      "severity": "mild",
+      "accuracy": 0.949861,
+      "macro_f1": 0.949197,
+      "accuracy_drop_pp": 2.23,
+      "num_errors": 18
+    },
+    "gaussian_noise_heavy": {
+      "label": "Heavy Noise",
+      "category": "noise",
+      "severity": "heavy",
+      "accuracy": 0.830084,
+      "macro_f1": 0.82546,
+      "accuracy_drop_pp": 14.21,
+      "num_errors": 61
+    },
+    "rotation_mild": {
+      "label": "Mild Rotation",
+      "category": "rotation",
+      "severity": "mild",
+      "accuracy": 0.94429,
+      "macro_f1": 0.944315,
+      "accuracy_drop_pp": 2.79,
+      "num_errors": 20
+    },
+    "rotation_heavy": {
+      "label": "Heavy Rotation",
+      "category": "rotation",
+      "severity": "heavy",
+      "accuracy": 0.860724,
+      "macro_f1": 0.860394,
+      "accuracy_drop_pp": 11.14,
+      "num_errors": 50
+    },
+    "occlusion_mild": {
+      "label": "Mild Occlusion",
+      "category": "occlusion",
+      "severity": "mild",
+      "accuracy": 0.866295,
+      "macro_f1": 0.862706,
+      "accuracy_drop_pp": 10.59,
+      "num_errors": 48
+    },
+    "occlusion_heavy": {
+      "label": "Heavy Occlusion",
+      "category": "occlusion",
+      "severity": "heavy",
+      "accuracy": 0.640669,
+      "macro_f1": 0.624754,
+      "accuracy_drop_pp": 33.15,
+      "num_errors": 129
+    },
+    "intensity_shift_mild": {
+      "label": "Mild Intensity Shift",
+      "category": "distribution_shift",
+      "severity": "mild",
+      "accuracy": 0.927577,
+      "macro_f1": 0.925093,
+      "accuracy_drop_pp": 4.46,
+      "num_errors": 26
+    },
+    "intensity_shift_heavy": {
+      "label": "Heavy Intensity Shift",
+      "category": "distribution_shift",
+      "severity": "heavy",
+      "accuracy": 0.849582,
+      "macro_f1": 0.837611,
+      "accuracy_drop_pp": 12.26,
+      "num_errors": 54
+    },
+    "combined_shift": {
+      "label": "Combined Shift",
+      "category": "compound",
+      "severity": "heavy",
+      "accuracy": 0.774373,
+      "macro_f1": 0.770473,
+      "accuracy_drop_pp": 19.78,
+      "num_errors": 81
+    }
+  },
+  "artifacts": {
+    "model_path": "artifacts/models/20261125_200602_augmented_mlp_3a0f8f.pt",
+    "confusion_matrix_path": "artifacts/figures/20261125_200602_augmented_mlp_3a0f8f_confusion_matrix.html",
+    "report_path": "artifacts/reports/20261125_200602_augmented_mlp_3a0f8f_report.json"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "run_id": "20261125_200559_mlp_cef33f",
+  "timestamp_utc": "2026-11-25T20:05:59.874423Z",
+  "experiment_name": "mlp",
+  "model_type": "mlp",
+  "config_path": "configs/mlp.yaml",
+  "config_hash": "sha256:652b1d52c54c77b7ca19c45e88e8f52ae244ec865910420b61238dda9a675a55",
+  "git_commit": "03e25e1",
+  "git_dirty": false,
+  "python_version": "3.12.14",
+  "seed": 42,
+  "split_evaluated": "val",
+  "split_fingerprint": "sha256:f0a22851de186709b89d9968a772cd3390a6b446ad02453c28534905ce2c7094",
+  "eval_protocol_hash": "sha256:a0b2d9484aa7d58750e5e3a5c062db330fc3b2590f45eb2d6277514b59fca4d7",
+  "status": "completed",
+  "error_message": null,
+  "hypothesis": "A compact two-hidden-layer PyTorch MLP (128 -> 64) trained with AdamW and light dropout will outperform both linear and tree baselines on clean validation accuracy by learning distributed stroke representations.",
+  "hyperparameters": {
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": 0.1,
+    "lr": 0.002,
+    "weight_decay": 0.0005,
+    "batch_size": 64,
+    "epochs": 60
+  },
+  "augmentation": {
+    "enabled": false
+  },
+  "compute_budget_seconds": 15.0,
+  "training_time_seconds": 0.6892,
+  "inference_latency_ms_per_sample": 0.000463,
+  "metrics": {
+    "accuracy": 0.980501,
+    "macro_f1": 0.980338,
+    "weighted_f1": 0.980452,
+    "log_loss": 0.095927
+  },
+  "robustness": {
+    "clean": {
+      "label": "Clean",
+      "category": "clean",
+      "severity": "none",
+      "accuracy": 0.980501,
+      "macro_f1": 0.980338,
+      "accuracy_drop_pp": 0.0,
+      "num_errors": 7
+    },
+    "gaussian_noise_mild": {
+      "label": "Mild Noise",
+      "category": "noise",
+      "severity": "mild",
+      "accuracy": 0.437326,
+      "macro_f1": 0.459031,
+      "accuracy_drop_pp": 54.32,
+      "num_errors": 202
+    },
+    "gaussian_noise_heavy": {
+      "label": "Heavy Noise",
+      "category": "noise",
+      "severity": "heavy",
+      "accuracy": 0.233983,
+      "macro_f1": 0.233371,
+      "accuracy_drop_pp": 74.65,
+      "num_errors": 275
+    },
+    "rotation_mild": {
+      "label": "Mild Rotation",
+      "category": "rotation",
+      "severity": "mild",
+      "accuracy": 0.573816,
+      "macro_f1": 0.593295,
+      "accuracy_drop_pp": 40.67,
+      "num_errors": 153
+    },
+    "rotation_heavy": {
+      "label": "Heavy Rotation",
+      "category": "rotation",
+      "severity": "heavy",
+      "accuracy": 0.37883,
+      "macro_f1": 0.393124,
+      "accuracy_drop_pp": 60.17,
+      "num_errors": 223
+    },
+    "occlusion_mild": {
+      "label": "Mild Occlusion",
+      "category": "occlusion",
+      "severity": "mild",
+      "accuracy": 0.874652,
+      "macro_f1": 0.871176,
+      "accuracy_drop_pp": 10.58,
+      "num_errors": 45
+    },
+    "occlusion_heavy": {
+      "label": "Heavy Occlusion",
+      "category": "occlusion",
+      "severity": "heavy",
+      "accuracy": 0.718663,
+      "macro_f1": 0.707955,
+      "accuracy_drop_pp": 26.18,
+      "num_errors": 101
+    },
+    "intensity_shift_mild": {
+      "label": "Mild Intensity Shift",
+      "category": "distribution_shift",
+      "severity": "mild",
+      "accuracy": 0.114206,
+      "macro_f1": 0.041332,
+      "accuracy_drop_pp": 86.63,
+      "num_errors": 318
+    },
+    "intensity_shift_heavy": {
+      "label": "Heavy Intensity Shift",
+      "category": "distribution_shift",
+      "severity": "heavy",
+      "accuracy": 0.100279,
+      "macro_f1": 0.018228,
+      "accuracy_drop_pp": 88.02,
+      "num_errors": 323
+    },
+    "combined_shift": {
+      "label": "Combined Shift",
+      "category": "compound",
+      "severity": "heavy",
+      "accuracy": 0.214485,
+      "macro_f1": 0.206392,
+      "accuracy_drop_pp": 76.6,
+      "num_errors": 282
+    }
+  },
+  "artifacts": {
+    "model_path": "artifacts/models/20261125_200559_mlp_cef33f.pt",
+    "confusion_matrix_path": "artifacts/figures/20261125_200559_mlp_cef33f_confusion_matrix.html",
+    "report_path": "artifacts/reports/20261125_200559_mlp_cef33f_report.json"
+  }
+}

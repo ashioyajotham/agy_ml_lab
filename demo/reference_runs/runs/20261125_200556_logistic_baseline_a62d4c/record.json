@@ -1,0 +1,132 @@
+{
+  "run_id": "20261125_200556_logistic_baseline_a62d4c",
+  "timestamp_utc": "2026-11-25T20:05:56.816346Z",
+  "experiment_name": "logistic_baseline",
+  "model_type": "logistic",
+  "config_path": "configs/baseline.yaml",
+  "config_hash": "sha256:c4f5cd2d1a5e0f97009e64615ecb4ffb19c537826e3c58ad5fadffce4806b4e6",
+  "git_commit": "03e25e1",
+  "git_dirty": false,
+  "python_version": "3.12.14",
+  "seed": 42,
+  "split_evaluated": "val",
+  "split_fingerprint": "sha256:f0a22851de186709b89d9968a772cd3390a6b446ad02453c28534905ce2c7094",
+  "eval_protocol_hash": "sha256:a0b2d9484aa7d58750e5e3a5c062db330fc3b2590f45eb2d6277514b59fca4d7",
+  "status": "completed",
+  "error_message": null,
+  "hypothesis": "An L2-regularized multinomial logistic regression model with train-only StandardScaler establishes a fast, well-calibrated linear baseline on 8x8 handwritten digits.",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 1000,
+    "solver": "lbfgs"
+  },
+  "augmentation": {
+    "enabled": false
+  },
+  "compute_budget_seconds": 15.0,
+  "training_time_seconds": 0.0057,
+  "inference_latency_ms_per_sample": 0.000324,
+  "metrics": {
+    "accuracy": 0.966574,
+    "macro_f1": 0.966453,
+    "weighted_f1": 0.966605,
+    "log_loss": 0.126723
+  },
+  "robustness": {
+    "clean": {
+      "label": "Clean",
+      "category": "clean",
+      "severity": "none",
+      "accuracy": 0.966574,
+      "macro_f1": 0.966453,
+      "accuracy_drop_pp": 0.0,
+      "num_errors": 12
+    },
+    "gaussian_noise_mild": {
+      "label": "Mild Noise",
+      "category": "noise",
+      "severity": "mild",
+      "accuracy": 0.779944,
+      "macro_f1": 0.798826,
+      "accuracy_drop_pp": 18.66,
+      "num_errors": 79
+    },
+    "gaussian_noise_heavy": {
+      "label": "Heavy Noise",
+      "category": "noise",
+      "severity": "heavy",
+      "accuracy": 0.509749,
+      "macro_f1": 0.548132,
+      "accuracy_drop_pp": 45.68,
+      "num_errors": 176
+    },
+    "rotation_mild": {
+      "label": "Mild Rotation",
+      "category": "rotation",
+      "severity": "mild",
+      "accuracy": 0.590529,
+      "macro_f1": 0.634542,
+      "accuracy_drop_pp": 37.6,
+      "num_errors": 147
+    },
+    "rotation_heavy": {
+      "label": "Heavy Rotation",
+      "category": "rotation",
+      "severity": "heavy",
+      "accuracy": 0.420613,
+      "macro_f1": 0.464449,
+      "accuracy_drop_pp": 54.6,
+      "num_errors": 208
+    },
+    "occlusion_mild": {
+      "label": "Mild Occlusion",
+      "category": "occlusion",
+      "severity": "mild",
+      "accuracy": 0.86351,
+      "macro_f1": 0.860397,
+      "accuracy_drop_pp": 10.31,
+      "num_errors": 49
+    },
+    "occlusion_heavy": {
+      "label": "Heavy Occlusion",
+      "category": "occlusion",
+      "severity": "heavy",
+      "accuracy": 0.671309,
+      "macro_f1": 0.655444,
+      "accuracy_drop_pp": 29.53,
+      "num_errors": 118
+    },
+    "intensity_shift_mild": {
+      "label": "Mild Intensity Shift",
+      "category": "distribution_shift",
+      "severity": "mild",
+      "accuracy": 0.598886,
+      "macro_f1": 0.632438,
+      "accuracy_drop_pp": 36.77,
+      "num_errors": 144
+    },
+    "intensity_shift_heavy": {
+      "label": "Heavy Intensity Shift",
+      "category": "distribution_shift",
+      "severity": "heavy",
+      "accuracy": 0.119777,
+      "macro_f1": 0.051115,
+      "accuracy_drop_pp": 84.68,
+      "num_errors": 316
+    },
+    "combined_shift": {
+      "label": "Combined Shift",
+      "category": "compound",
+      "severity": "heavy",
+      "accuracy": 0.370474,
+      "macro_f1": 0.394164,
+      "accuracy_drop_pp": 59.61,
+      "num_errors": 226
+    }
+  },
+  "artifacts": {
+    "model_path": "artifacts/models/20261125_200556_logistic_baseline_a62d4c.joblib",
+    "confusion_matrix_path": "artifacts/figures/20261125_200556_logistic_baseline_a62d4c_confusion_matrix.html",
+    "report_path": "artifacts/reports/20261125_200556_logistic_baseline_a62d4c_report.json"
+  }
+}
