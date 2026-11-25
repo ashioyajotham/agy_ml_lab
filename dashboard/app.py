@@ -218,8 +218,12 @@ def main() -> None:
     kpi3.metric(
         f"Best ({condition_labels[selected_cond]})",
         f"{best_cond_acc * 100:.1f}%",
-        delta=f"{best_cond['experiment_name']} ({-best_cond_drop:+.1f} pp vs clean)",
-        delta_color="normal" if best_cond_drop <= 5.0 else "inverse",
+        delta=(
+            f"{best_cond['experiment_name']} · 0.0 pp"
+            if selected_cond == "clean"
+            else f"-{best_cond_drop:.1f} pp ({best_cond['experiment_name']})"
+        ),
+        delta_color="off" if selected_cond == "clean" else ("normal" if best_cond_drop <= 5.0 else "inverse"),
     )
     kpi4.metric(
         "Dataset Samples",
@@ -333,14 +337,14 @@ def main() -> None:
                 mis = report_data["misclassified"][:8]
                 imgs = [m["image"] for m in mis]
                 titles = [
-                    f"True {m['true_label']} → Pred {m['pred_label']} ({m['pred_confidence']*100:.0f}%)"
+                    f"{m['true_label']}→{m['pred_label']} ({m['pred_confidence']*100:.0f}%)"
                     for m in mis
                 ]
                 fig_mis = plot_digit_grid(
                     imgs,
                     titles,
                     cols=4,
-                    figure_title="Highest-Confidence Validation Errors (Clean)",
+                    figure_title="Top Validation Errors (True→Pred, Confidence)",
                 )
                 st.plotly_chart(fig_mis, use_container_width=True)
             else:

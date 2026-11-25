@@ -212,10 +212,11 @@ def plot_digit_grid(
             col=c,
         )
 
+    fig.update_annotations(font_size=11)
     fig.update_layout(
         title=figure_title,
-        height=max(240, rows * 190 + 60),
-        margin={"l": 20, "r": 20, "t": 65, "b": 20},
+        height=max(240, rows * 185 + 65),
+        margin={"l": 16, "r": 16, "t": 60, "b": 16},
     )
     return fig
 
