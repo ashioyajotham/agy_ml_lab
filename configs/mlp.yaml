@@ -1,0 +1,17 @@
+experiment_name: mlp
+model_type: mlp
+seed: 42
+compute_budget_seconds: 15.0
+hypothesis: >-
+  A compact two-hidden-layer PyTorch MLP (128 -> 64) trained with AdamW and
+  light dropout will outperform both linear and tree baselines on clean
+  validation accuracy by learning distributed stroke representations.
+hyperparameters:
+  hidden_dims: [128, 64]
+  dropout: 0.1
+  lr: 0.002
+  weight_decay: 0.0005
+  batch_size: 64
+  epochs: 60
+augmentation:
+  enabled: false

@@ -1,0 +1,14 @@
+experiment_name: logistic_baseline
+model_type: logistic
+seed: 42
+compute_budget_seconds: 15.0
+hypothesis: >-
+  An L2-regularized multinomial logistic regression model with train-only
+  StandardScaler establishes a fast, well-calibrated linear baseline on
+  8x8 handwritten digits.
+hyperparameters:
+  C: 1.0
+  max_iter: 1000
+  solver: lbfgs
+augmentation:
+  enabled: false

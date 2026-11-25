@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Active experiment outputs (regenerated locally; reference runs live in demo/reference_runs/)
+experiments/registry.jsonl
+experiments/runs/*
+!experiments/runs/.gitkeep
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/figures/*
+!artifacts/figures/.gitkeep
+artifacts/reports/*
+!artifacts/reports/.gitkeep

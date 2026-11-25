@@ -1,0 +1,84 @@
+seed: 42
+conditions:
+  clean:
+    label: Clean
+    category: clean
+    severity: none
+    type: clean
+    params: {}
+
+  gaussian_noise_mild:
+    label: Mild Noise
+    category: noise
+    severity: mild
+    type: gaussian_noise
+    params:
+      sigma: 1.5
+
+  gaussian_noise_heavy:
+    label: Heavy Noise
+    category: noise
+    severity: heavy
+    type: gaussian_noise
+    params:
+      sigma: 3.5
+
+  rotation_mild:
+    label: Mild Rotation
+    category: rotation
+    severity: mild
+    type: rotation
+    params:
+      max_angle_deg: 18.0
+
+  rotation_heavy:
+    label: Heavy Rotation
+    category: rotation
+    severity: heavy
+    type: rotation
+    params:
+      max_angle_deg: 35.0
+
+  occlusion_mild:
+    label: Mild Occlusion
+    category: occlusion
+    severity: mild
+    type: occlusion
+    params:
+      patch_size: 2
+
+  occlusion_heavy:
+    label: Heavy Occlusion
+    category: occlusion
+    severity: heavy
+    type: occlusion
+    params:
+      patch_size: 3
+
+  intensity_shift_mild:
+    label: Mild Intensity Shift
+    category: distribution_shift
+    severity: mild
+    type: intensity_shift
+    params:
+      contrast: 0.8
+      brightness: 1.0
+
+  intensity_shift_heavy:
+    label: Heavy Intensity Shift
+    category: distribution_shift
+    severity: heavy
+    type: intensity_shift
+    params:
+      contrast: 0.6
+      brightness: 2.5
+
+  combined_shift:
+    label: Combined Shift
+    category: compound
+    severity: heavy
+    type: combined_shift
+    params:
+      sigma: 1.5
+      max_angle_deg: 18.0
+      patch_size: 2

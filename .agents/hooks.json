@@ -1,0 +1,17 @@
+{
+  "research-protocol-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/guard_protocol.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

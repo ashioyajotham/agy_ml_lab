@@ -1,0 +1,15 @@
+experiment_name: random_forest
+model_type: random_forest
+seed: 42
+compute_budget_seconds: 15.0
+hypothesis: >-
+  A 200-tree Random Forest captures non-linear pixel interactions and may
+  improve robustness to localized occlusions compared to a linear classifier,
+  at the cost of slightly higher inference latency.
+hyperparameters:
+  n_estimators: 200
+  max_depth: null
+  min_samples_leaf: 1
+  max_features: sqrt
+augmentation:
+  enabled: false

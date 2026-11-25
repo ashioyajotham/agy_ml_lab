@@ -1,0 +1,27 @@
+experiment_name: augmented_mlp
+model_type: mlp
+seed: 42
+compute_budget_seconds: 15.0
+hypothesis: >-
+  Training the PyTorch MLP on deterministically augmented training copies
+  (mild rotation, subpixel shift, Gaussian noise, contrast jitter, and partial
+  occlusion) with stronger weight decay and dropout within the same 15s budget
+  will substantially reduce accuracy degradation under distribution shifts
+  while preserving strong clean validation performance.
+hyperparameters:
+  hidden_dims: [128, 64]
+  dropout: 0.2
+  lr: 0.002
+  weight_decay: 0.002
+  batch_size: 64
+  epochs: 45
+augmentation:
+  enabled: true
+  copies: 3
+  noise_sigma: 1.5
+  max_angle_deg: 20.0
+  max_shift_px: 0.6
+  occlusion_prob: 0.3
+  occlusion_patch_size: 2
+  contrast_range: [0.75, 1.15]
+  brightness_range: [-0.5, 1.5]
