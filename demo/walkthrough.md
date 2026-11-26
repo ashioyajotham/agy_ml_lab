@@ -56,8 +56,8 @@ If anything unexpected happens on stage:
 Attendees can fork the repository and reproduce every single result locally in under 60 seconds:
 
 ```bash
-git clone <repo-url>
-cd antigravity-ml-lab
+git clone https://github.com/ashioyajotham/agy_ml_lab.git
+cd agy_ml_lab
 make setup
 make test
 make run-all

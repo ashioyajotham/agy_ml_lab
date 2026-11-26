@@ -4,8 +4,11 @@
 
 `HYPOTHESIZE · EXPERIMENT · EVALUATE`
 
-Companion repository for the talk:  
+Companion repository for the talk by **Victor Ashioya**:  
 ***From Gradient Descent to Antigravity: Machine Learning in the Agent-First Era***
+
+- **Repository:** `https://github.com/ashioyajotham/agy_ml_lab`
+- **Slide Deck:** Open [slides/index.html](slides/index.html) directly in any browser (regenerated from verified runs via `make slides`).
 
 > **Research Question:** *Can an agent-assisted ML engineer systematically improve model performance and robustness while maintaining experimental integrity and reproducibility?*
 

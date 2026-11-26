@@ -1,4 +1,4 @@
-.PHONY: help setup test lint train eval-robustness run-all audit dashboard reset-demo restore-reference
+.PHONY: help setup test lint train eval-robustness run-all audit dashboard slides reset-demo restore-reference
 
 CONFIG ?= configs/baseline.yaml
 
@@ -12,6 +12,7 @@ help:
 	@echo "  make run-all            Run baseline, random forest, MLP, and augmented MLP with robustness"
 	@echo "  make audit              Run programmatic research-integrity audit on experiments/registry.jsonl"
 	@echo "  make dashboard          Launch the Streamlit Experiment Control Center"
+	@echo "  make slides             Regenerate slides/index.html directly from demo/reference_runs/"
 	@echo "  make reset-demo         Clear active runs & artifacts for a fresh live demo"
 	@echo "  make restore-reference  Restore verified reference runs from demo/reference_runs/"
 
@@ -41,6 +42,9 @@ audit:
 
 dashboard:
 	uv run streamlit run dashboard/app.py
+
+slides:
+	uv run python slides/build_slides.py
 
 reset-demo:
 	@rm -f experiments/registry.jsonl
