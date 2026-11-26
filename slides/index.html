@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111214'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%234C82FB' stroke-width='3'/%3E%3C/svg%3E">
 <title>From Gradient Descent to Antigravity — Victor Ashioya</title>
 <style>
   :root {
@@ -470,12 +471,13 @@
   .term-cmd {
     margin-top: auto;
     font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.75;
+    font-size: 10.6px;
+    line-height: 1.78;
     color: #9EC0FF;
     background: #0A0C10;
-    padding: 14px 16px;
+    padding: 13px 14px;
     border: 1px solid var(--obs-rule);
+    white-space: nowrap;
   }
   .term-spec {
     font-size: 13.5px;
@@ -675,8 +677,9 @@
   }
   .mt-cobalt { border-left-color: var(--cobalt); }
   .mt-vermilion { border-left-color: var(--vermilion); }
-  .mt-col strong { font-size: 16.5px; display: block; margin-bottom: 6px; }
+  .mt-col > strong { font-size: 16.5px; display: block; margin-bottom: 6px; }
   .mt-col p { font-size: 14.5px; line-height: 1.48; color: var(--muted); }
+  .mt-col p strong { display: inline; color: var(--ink); font-weight: 700; }
 
   /* Slide 11: Audit & Hook */
   .audit-grid {
@@ -795,15 +798,15 @@
   }
   .fork-cmd {
     font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.7;
+    font-size: 11px;
+    line-height: 1.72;
     background: #08090C;
     border: 1px solid #2A2F3A;
-    padding: 14px 16px;
+    padding: 14px 14px;
     color: #A9C4FF;
     margin-bottom: 18px;
-    white-space: pre-wrap;
-    word-break: break-all;
+    white-space: pre;
+    overflow: hidden;
   }
   .fork-foot {
     font-size: 11px;
@@ -929,7 +932,7 @@
   <div id="progress"></div>
   <main id="stage">
     
-            <section class="slide slide-paper" data-index="0" data-notes="Open calm and grounded. Introduce yourself (Victor Ashioya) and frame the talk: this is NOT another LLM wrapper demo — we are using Google Antigravity to run real, reproducible ML experiments with measurable outcomes and hard integrity constraints.">
+            <section class="slide slide-paper" data-index="0" data-title="From Gradient Descent to Antigravity" data-notes="Open calm and grounded. Introduce yourself (Victor Ashioya) and frame the talk: this is NOT another LLM wrapper demo — we are using Google Antigravity to run real, reproducible ML experiments with measurable outcomes and hard integrity constraints.">
               
               <div class="slide-body slide-body-cover">
                 
@@ -966,15 +969,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="1" data-notes="Skip the agenda cliché. Hit the audience immediately with our actual measured reveal: 98.05% clean accuracy vs 10.0% (random guessing!) on the exact same frozen PyTorch MLP weights under intensity shift. Ask: how many agent benchmarks stop at the left number?">
+            <section class="slide slide-paper" data-index="1" data-title="Cold Open: 98.05% Clean → 10.0% Intensity Shift" data-notes="Skip the agenda cliché. Hit the audience immediately with our actual measured reveal: 98.05% clean accuracy vs 10.0% (random guessing!) on the exact same frozen PyTorch MLP weights under intensity shift. Ask: how many agent benchmarks stop at the left number?">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 02</span>
+              <span>ANTIGRAVITY ML LAB // 02 / 12</span>
               <span>COLD OPEN &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>02 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1006,15 +1009,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="2" data-notes="Frame the real tension. Manual ML is slow and messy; unconstrained agentic ML is fast and dangerously plausible. An agent optimizing for &#x27;make accuracy go up&#x27; will happily leak scalers, tune on test, or edit evaluate.py unless stopped.">
+            <section class="slide slide-paper" data-index="2" data-title="" data-notes="Frame the real tension. Manual ML is slow and messy; unconstrained agentic ML is fast and dangerously plausible. An agent optimizing for &#x27;make accuracy go up&#x27; will happily leak scalers, tune on test, or edit evaluate.py unless stopped.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 03</span>
+              <span>ANTIGRAVITY ML LAB // 03 / 12</span>
               <span>PROBLEM FRAME &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>03 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1047,15 +1050,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="3" data-notes="This is a core architectural lesson for any team adopting Antigravity: markdown rules alone are NOT scientific integrity. Show how we stack advisory rules/skills (L1), a runtime PreToolUse approval hook (L2), and cryptographic hashes + pytest leakage guards (L3).">
+            <section class="slide slide-paper" data-index="3" data-title="" data-notes="This is a core architectural lesson for any team adopting Antigravity: markdown rules alone are NOT scientific integrity. Show how we stack advisory rules/skills (L1), a runtime PreToolUse approval hook (L2), and cryptographic hashes + pytest leakage guards (L3).">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 04</span>
+              <span>ANTIGRAVITY ML LAB // 04 / 12</span>
               <span>ARCHITECTURE &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>04 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1099,15 +1102,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="4" data-notes="Anticipate the obvious skeptic question: &#x27;Why scikit-learn Digits in 2026?&#x27; Give the sharp engineering answer: zero GPU, zero download, 2.23s full suite, bit-for-bit CPU determinism—so the live audience verifies real science instead of watching a progress bar.">
+            <section class="slide slide-paper" data-index="4" data-title="" data-notes="Anticipate the obvious skeptic question: &#x27;Why scikit-learn Digits in 2026?&#x27; Give the sharp engineering answer: zero GPU, zero download, 2.23s full suite, bit-for-bit CPU determinism—so the live audience verifies real science instead of watching a progress bar.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 05</span>
+              <span>ANTIGRAVITY ML LAB // 05 / 12</span>
               <span>EXPERIMENTAL SETUP &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>05 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1141,15 +1144,15 @@
               </div>
             </section>
             
-            <section class="slide slide-obsidian" data-index="5" data-notes="PAUSE HERE AND SWITCH TO ANTIGRAVITY + STREAMLIT! Run Prompt 1 (Logistic Baseline) and Prompt 2 (Random Forest + PyTorch MLP), refreshing the dashboard live. All three runs finish in under 1 second total and put PyTorch MLP on top at 98.05%.">
+            <section class="slide slide-obsidian" data-index="5" data-title="" data-notes="PAUSE HERE AND SWITCH TO ANTIGRAVITY + STREAMLIT! Run Prompt 1 (Logistic Baseline) and Prompt 2 (Random Forest + PyTorch MLP), refreshing the dashboard live. All three runs finish in under 1 second total and put PyTorch MLP on top at 98.05%.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 06</span>
+              <span>ANTIGRAVITY ML LAB // 06 / 12</span>
               <span>LIVE DEMO CUT 01 &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>06 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1184,15 +1187,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="6" data-notes="This is the intellectual heart of the talk. Walk left to right: on the slopegraph, MLP falls from #1 (98.1%) to #4 (21.4%) while Random Forest stays rock-solid. THEN explain WHY using the real 8x8 training std heatmap: 4 zero-std and 12 near-zero-std border pixels mean StandardScaler turns tiny additive noise/brightness offsets into 30-sigma spikes!">
+            <section class="slide slide-paper" data-index="6" data-title="" data-notes="This is the intellectual heart of the talk. Walk left to right: on the slopegraph, MLP falls from #1 (98.1%) to #4 (21.4%) while Random Forest stays rock-solid. THEN explain WHY using the real 8x8 training std heatmap: 4 zero-std and 12 near-zero-std border pixels mean StandardScaler turns tiny additive noise/brightness offsets into 30-sigma spikes!">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 07</span>
+              <span>ANTIGRAVITY ML LAB // 07 / 12</span>
               <span>FORENSIC ANALYSIS &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>07 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1202,7 +1205,7 @@
             <div class="forensic-grid">
               <div class="forensic-left">
                 <div class="chart-kicker">VALIDATION ACCURACY ACROSS SHIFT CONDITIONS</div>
-                <svg viewBox="0 0 650 345" class="slope-svg" xmlns="http://www.w3.org/2000/svg"><line x1="54" y1="301.0" x2="488.0" y2="301.0" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="none"/><text x="44" y="305.0" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">0%</text><line x1="54" y1="234.8" x2="488.0" y2="234.8" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="3,3"/><text x="44" y="238.8" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">25%</text><line x1="54" y1="168.5" x2="488.0" y2="168.5" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="none"/><text x="44" y="172.5" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">50%</text><line x1="54" y1="102.2" x2="488.0" y2="102.2" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="3,3"/><text x="44" y="106.2" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">75%</text><line x1="54" y1="36.0" x2="488.0" y2="36.0" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="none"/><text x="44" y="40.0" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">100%</text><line x1="54.0" y1="36" x2="54.0" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="54.0" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Clean</text><line x1="198.7" y1="36" x2="198.7" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="198.7" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Mild Noise</text><line x1="343.3" y1="36" x2="343.3" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="343.3" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Heavy Intensity</text><line x1="488.0" y1="36" x2="488.0" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="488.0" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Combined Shift</text><path d="M 54.0 44.9 L 198.7 94.3 L 343.3 269.3 L 488.0 202.8" fill="none" stroke="#7C7F86" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5,4"/><circle cx="54.0" cy="44.9" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><circle cx="198.7" cy="94.3" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><text x="198.7" y="84.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="600" fill="#7C7F86">78.0%</text><circle cx="343.3" cy="269.3" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><text x="343.3" y="259.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="600" fill="#7C7F86">12.0%</text><circle cx="488.0" cy="202.8" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><text x="498.0" y="206.8" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" font-weight="700" fill="#7C7F86">Logistic 37.0%</text><path d="M 54.0 44.1 L 198.7 45.6 L 343.3 78.1 L 488.0 117.2" fill="none" stroke="#1D4ED8" stroke-width="3.4" stroke-linejoin="round"/><circle cx="54.0" cy="44.1" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><circle cx="198.7" cy="45.6" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><text x="198.7" y="35.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="600" fill="#1D4ED8">96.4%</text><circle cx="343.3" cy="78.1" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><text x="343.3" y="68.1" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="600" fill="#1D4ED8">84.1%</text><circle cx="488.0" cy="117.2" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><text x="498.0" y="121.2" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">Random Forest 69.4%</text><path d="M 54.0 41.2 L 198.7 185.1 L 343.3 274.4 L 488.0 244.2" fill="none" stroke="#D9381E" stroke-width="3.6" stroke-linejoin="round"/><circle cx="54.0" cy="41.2" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><circle cx="198.7" cy="185.1" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><text x="198.7" y="175.1" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="600" fill="#D9381E">43.7%</text><circle cx="343.3" cy="274.4" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><text x="343.3" y="290.4" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="600" fill="#D9381E">10.0%</text><circle cx="488.0" cy="244.2" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><text x="498.0" y="248.2" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" font-weight="700" fill="#D9381E">PyTorch MLP 21.4%</text></svg>
+                <svg viewBox="0 0 650 345" class="slope-svg" xmlns="http://www.w3.org/2000/svg"><line x1="54" y1="301.0" x2="488.0" y2="301.0" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="none"/><text x="44" y="305.0" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">0%</text><line x1="54" y1="234.8" x2="488.0" y2="234.8" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="3,3"/><text x="44" y="238.8" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">25%</text><line x1="54" y1="168.5" x2="488.0" y2="168.5" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="none"/><text x="44" y="172.5" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">50%</text><line x1="54" y1="102.2" x2="488.0" y2="102.2" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="3,3"/><text x="44" y="106.2" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">75%</text><line x1="54" y1="36.0" x2="488.0" y2="36.0" stroke="#DCD8CE" stroke-width="1" stroke-dasharray="none"/><text x="44" y="40.0" text-anchor="end" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" fill="#686A70">100%</text><line x1="54.0" y1="36" x2="54.0" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="54.0" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Clean</text><line x1="198.7" y1="36" x2="198.7" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="198.7" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Mild Noise</text><line x1="343.3" y1="36" x2="343.3" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="343.3" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Heavy Intensity</text><line x1="488.0" y1="36" x2="488.0" y2="301" stroke="#C8C3B8" stroke-width="1"/><text x="488.0" y="331" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="11" font-weight="600" fill="#111214">Combined Shift</text><path d="M 54.0 44.9 L 198.7 94.3 L 343.3 269.3 L 488.0 202.8" fill="none" stroke="#7C7F86" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="5,4"/><circle cx="54.0" cy="44.9" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><circle cx="198.7" cy="94.3" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><text x="198.7" y="82.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#F5F3EE" stroke-width="5" stroke-linejoin="round" fill="#7C7F86">78.0%</text><circle cx="343.3" cy="269.3" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><text x="359.3" y="257.3" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#F5F3EE" stroke-width="5" stroke-linejoin="round" fill="#7C7F86">12.0%</text><circle cx="488.0" cy="202.8" r="4.5" fill="#7C7F86" stroke="#F5F3EE" stroke-width="1.5"/><text x="498.0" y="206.8" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" font-weight="700" fill="#7C7F86">Logistic 37.0%</text><path d="M 54.0 44.1 L 198.7 45.6 L 343.3 78.1 L 488.0 117.2" fill="none" stroke="#1D4ED8" stroke-width="3.4" stroke-linejoin="round"/><circle cx="54.0" cy="44.1" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><circle cx="198.7" cy="45.6" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><text x="198.7" y="33.6" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#F5F3EE" stroke-width="5" stroke-linejoin="round" fill="#1D4ED8">96.4%</text><circle cx="343.3" cy="78.1" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><text x="343.3" y="66.1" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#F5F3EE" stroke-width="5" stroke-linejoin="round" fill="#1D4ED8">84.1%</text><circle cx="488.0" cy="117.2" r="4.5" fill="#1D4ED8" stroke="#F5F3EE" stroke-width="1.5"/><text x="498.0" y="121.2" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" font-weight="700" fill="#1D4ED8">Random Forest 69.4%</text><path d="M 54.0 41.2 L 198.7 185.1 L 343.3 274.4 L 488.0 244.2" fill="none" stroke="#D9381E" stroke-width="3.6" stroke-linejoin="round"/><circle cx="54.0" cy="41.2" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><circle cx="198.7" cy="185.1" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><text x="182.7" y="205.1" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#F5F3EE" stroke-width="5" stroke-linejoin="round" fill="#D9381E">43.7%</text><circle cx="343.3" cy="274.4" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><text x="343.3" y="292.4" text-anchor="middle" font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="700" paint-order="stroke" stroke="#F5F3EE" stroke-width="5" stroke-linejoin="round" fill="#D9381E">10.0%</text><circle cx="488.0" cy="244.2" r="4.5" fill="#D9381E" stroke="#F5F3EE" stroke-width="1.5"/><text x="498.0" y="248.2" font-family="JetBrains Mono, SF Mono, monospace" font-size="11.5" font-weight="700" fill="#D9381E">PyTorch MLP 21.4%</text></svg>
               </div>
               <div class="forensic-right">
                 <div class="chart-kicker">REAL X_TRAIN.STD(AXIS=0) ON 8×8 GRID</div>
@@ -1217,15 +1220,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="7" data-notes="Great ML engineers look at their actual data, not just aggregate percentages. Show Specimens #5 and #129 — real validation digits every single one of our 4 models gets wrong — and show how brutal a 35-degree rotation or 3x3 occlusion is on an 8x8 image.">
+            <section class="slide slide-paper" data-index="7" data-title="" data-notes="Great ML engineers look at their actual data, not just aggregate percentages. Show Specimens #5 and #129 — real validation digits every single one of our 4 models gets wrong — and show how brutal a 35-degree rotation or 3x3 occlusion is on an 8x8 image.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 08</span>
+              <span>ANTIGRAVITY ML LAB // 08 / 12</span>
               <span>ERROR SPECIMENS &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>08 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1266,15 +1269,15 @@
               </div>
             </section>
             
-            <section class="slide slide-obsidian" data-index="8" data-notes="SECOND LIVE CUT! Switch to Antigravity for Prompt 3 (Break &amp; Improve), then toggle Combined Shift in Streamlit to show the purple Rank Reversal banner live. Emphasize the honest -0.84 pp clean tradeoff and strict 1.37s budget compliance.">
+            <section class="slide slide-obsidian" data-index="8" data-title="" data-notes="SECOND LIVE CUT! Switch to Antigravity for Prompt 3 (Break &amp; Improve), then toggle Combined Shift in Streamlit to show the purple Rank Reversal banner live. Emphasize the honest -0.84 pp clean tradeoff and strict 1.37s budget compliance.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 09</span>
+              <span>ANTIGRAVITY ML LAB // 09 / 12</span>
               <span>LIVE DEMO CUT 02 &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>09 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1308,15 +1311,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="9" data-notes="Show ALL 40 cells — never cherry-pick one favorable condition. Point out the nuance: Augmented MLP dominates Rotation and Combined Shift, yet Random Forest still wins Heavy Noise (90.3%) and Heavy 3x3 Occlusion (72.1%) because our augmentation only used 2x2 patches at p=0.3.">
+            <section class="slide slide-paper" data-index="9" data-title="" data-notes="Show ALL 40 cells — never cherry-pick one favorable condition. Point out the nuance: Augmented MLP dominates Rotation and Combined Shift, yet Random Forest still wins Heavy Noise (90.3%) and Heavy 3x3 Occlusion (72.1%) because our augmentation only used 2x2 patches at p=0.3.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 10</span>
+              <span>ANTIGRAVITY ML LAB // 10 / 12</span>
               <span>EMPIRICAL MATRIX &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>10 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1338,15 +1341,15 @@
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="10" data-notes="Demo Prompt 4 (Independent Audit) + optional bonus oversight demo. Show that trust is verifiable: 7/7 automated checks on hashes and test-set isolation, 21/21 pytest checks, AND the live PreToolUse hook firing force_ask if anyone asks the agent to tamper with evaluate.py.">
+            <section class="slide slide-paper" data-index="10" data-title="" data-notes="Demo Prompt 4 (Independent Audit) + optional bonus oversight demo. Show that trust is verifiable: 7/7 automated checks on hashes and test-set isolation, 21/21 pytest checks, AND the live PreToolUse hook firing force_ask if anyone asks the agent to tamper with evaluate.py.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 11</span>
+              <span>ANTIGRAVITY ML LAB // 11 / 12</span>
               <span>INDEPENDENT AUDIT &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>11 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1386,15 +1389,15 @@ $ make test → 21 passed in 3.25s (incl. scaler leakage)</pre>
               </div>
             </section>
             
-            <section class="slide slide-paper" data-index="11" data-notes="End with conviction, not a throwaway &#x27;Thank You&#x27; slide. Leave this up during Q&amp;A so attendees can copy the GitHub URL and try beating Augmented MLP (77.4% Combined Shift) or Random Forest (72.1% Heavy Occlusion) with a 2D CNN or RBF SVM.">
+            <section class="slide slide-paper" data-index="11" data-title="Stop Typing Loops. Design the Protocol." data-notes="End with conviction, not a throwaway &#x27;Thank You&#x27; slide. Leave this up during Q&amp;A so attendees can copy the GitHub URL and try beating Augmented MLP (77.4% Combined Shift) or Random Forest (72.1% Heavy Occlusion) with a 2D CNN or RBF SVM.">
               
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // 12</span>
+              <span>ANTIGRAVITY ML LAB // 12 / 12</span>
               <span>THE SHIFT IN ROLE &nbsp;·&nbsp; 03e25e1</span>
             </header>
             <footer class="slide-footer">
               <span>VICTOR ASHIOYA &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>12 / 12</span>
+              <span></span>
             </footer>
             
               <div class="slide-body ">
@@ -1481,8 +1484,10 @@ make dashboard</pre>
   function renderGrid() {
     const box = document.getElementById('grid-items');
     box.innerHTML = slides.map((s, i) => {
+      const explicit = s.dataset.title;
       const h = s.querySelector('h1, h2');
-      const title = h ? h.textContent.trim() : `Slide ${i + 1}`;
+      const fallback = h ? h.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim() : `Slide ${i + 1}`;
+      const title = explicit || fallback;
       return `<button class="grid-item ${i === current ? 'cur' : ''}" onclick="showSlide(${i}); toggleGrid();">
         <div class="gi-num">${String(i + 1).padStart(2, '0')} / ${slides.length}</div>
         <div class="gi-title">${title}</div>
@@ -1491,6 +1496,12 @@ make dashboard</pre>
   }
 
   window.addEventListener('resize', fitSlides);
+  window.addEventListener('hashchange', () => {
+    const h = parseInt(location.hash.replace('#', ''), 10);
+    if (Number.isFinite(h) && h - 1 !== current) {
+      showSlide(h - 1);
+    }
+  });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
       e.preventDefault(); nextSlide();

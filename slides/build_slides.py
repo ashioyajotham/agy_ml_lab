@@ -210,12 +210,19 @@ def _svg_slopegraph(by_name: dict[str, dict[str, Any]]) -> str:
                 f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="{color}" stroke="#F5F3EE" stroke-width="1.5"/>'
             )
             if idx in (1, 2):
-                dy = -10 if key != "mlp" or idx == 1 else 16
-                if key == "logistic_baseline" and idx == 2:
-                    dy = -10
+                dx = 0.0
+                dy = -12.0
+                if key == "mlp" and idx == 1:
+                    dx, dy = -16.0, 20.0
+                elif key == "mlp" and idx == 2:
+                    dx, dy = 0.0, 18.0
+                elif key == "logistic_baseline" and idx == 2:
+                    dx, dy = 16.0, -12.0
                 parts.append(
-                    f'<text x="{px:.1f}" y="{py + dy:.1f}" text-anchor="middle" '
-                    f'font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="600" fill="{color}">{acc_pct:.1f}%</text>'
+                    f'<text x="{px + dx:.1f}" y="{py + dy:.1f}" text-anchor="middle" '
+                    f'font-family="JetBrains Mono, SF Mono, monospace" font-size="10.5" font-weight="700" '
+                    f'paint-order="stroke" stroke="#F5F3EE" stroke-width="5" stroke-linejoin="round" '
+                    f'fill="{color}">{acc_pct:.1f}%</text>'
                 )
         # Right end label
         ex, ey = pts[-1]
@@ -445,6 +452,7 @@ def build_deck() -> Path:
         {
             "theme": "paper",
             "section": "SPECIMEN 01",
+            "title": "From Gradient Descent to Antigravity",
             "notes": "Open calm and grounded. Introduce yourself (Victor Ashioya) and frame the talk: this is NOT another LLM wrapper demo — we are using Google Antigravity to run real, reproducible ML experiments with measurable outcomes and hard integrity constraints.",
             "body": f"""
             <div class="cover-grid">
@@ -482,6 +490,7 @@ def build_deck() -> Path:
         {
             "theme": "paper",
             "section": "COLD OPEN",
+            "title": "Cold Open: 98.05% Clean → 10.0% Intensity Shift",
             "notes": "Skip the agenda cliché. Hit the audience immediately with our actual measured reveal: 98.05% clean accuracy vs 10.0% (random guessing!) on the exact same frozen PyTorch MLP weights under intensity shift. Ask: how many agent benchmarks stop at the left number?",
             "body": f"""
             <div class="eyebrow">EMPIRICAL COLD OPEN &nbsp;·&nbsp; SAME FROZEN WEIGHTS, TWO CONDITIONS</div>
@@ -812,6 +821,7 @@ $ make test → 21 passed in 3.25s (incl. scaler leakage)</pre>
         {
             "theme": "paper",
             "section": "THE SHIFT IN ROLE",
+            "title": "Stop Typing Loops. Design the Protocol.",
             "notes": "End with conviction, not a throwaway 'Thank You' slide. Leave this up during Q&A so attendees can copy the GitHub URL and try beating Augmented MLP (77.4% Combined Shift) or Random Forest (72.1% Heavy Occlusion) with a 2D CNN or RBF SVM.",
             "body": f"""
             <div class="closing-grid">
@@ -856,18 +866,19 @@ make dashboard</pre>
             if idx == 1
             else f"""
             <header class="slide-header">
-              <span>ANTIGRAVITY ML LAB // {num_str}</span>
+              <span>ANTIGRAVITY ML LAB // {num_str} / {total:02d}</span>
               <span>{html.escape(s["section"])} &nbsp;·&nbsp; {commit_sha}</span>
             </header>
             <footer class="slide-footer">
               <span>{SPEAKER_NAME.upper()} &nbsp;·&nbsp; FROM GRADIENT DESCENT TO ANTIGRAVITY</span>
-              <span>{num_str} / {total:02d}</span>
+              <span></span>
             </footer>
             """
         )
+        title_attr = html.escape(s.get("title", ""), quote=True)
         slides_html_parts.append(
             f"""
-            <section class="slide {theme_cls}" data-index="{idx - 1}" data-notes="{html.escape(s['notes'], quote=True)}">
+            <section class="slide {theme_cls}" data-index="{idx - 1}" data-title="{title_attr}" data-notes="{html.escape(s['notes'], quote=True)}">
               {chrome}
               <div class="slide-body {'slide-body-cover' if idx == 1 else ''}">
                 {s["body"]}
@@ -881,6 +892,7 @@ make dashboard</pre>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111214'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%234C82FB' stroke-width='3'/%3E%3C/svg%3E">
 <title>From Gradient Descent to Antigravity — {SPEAKER_NAME}</title>
 <style>
   :root {{
@@ -1348,12 +1360,13 @@ make dashboard</pre>
   .term-cmd {{
     margin-top: auto;
     font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.75;
+    font-size: 10.6px;
+    line-height: 1.78;
     color: #9EC0FF;
     background: #0A0C10;
-    padding: 14px 16px;
+    padding: 13px 14px;
     border: 1px solid var(--obs-rule);
+    white-space: nowrap;
   }}
   .term-spec {{
     font-size: 13.5px;
@@ -1553,8 +1566,9 @@ make dashboard</pre>
   }}
   .mt-cobalt {{ border-left-color: var(--cobalt); }}
   .mt-vermilion {{ border-left-color: var(--vermilion); }}
-  .mt-col strong {{ font-size: 16.5px; display: block; margin-bottom: 6px; }}
+  .mt-col > strong {{ font-size: 16.5px; display: block; margin-bottom: 6px; }}
   .mt-col p {{ font-size: 14.5px; line-height: 1.48; color: var(--muted); }}
+  .mt-col p strong {{ display: inline; color: var(--ink); font-weight: 700; }}
 
   /* Slide 11: Audit & Hook */
   .audit-grid {{
@@ -1673,15 +1687,15 @@ make dashboard</pre>
   }}
   .fork-cmd {{
     font-family: var(--mono);
-    font-size: 12.5px;
-    line-height: 1.7;
+    font-size: 11px;
+    line-height: 1.72;
     background: #08090C;
     border: 1px solid #2A2F3A;
-    padding: 14px 16px;
+    padding: 14px 14px;
     color: #A9C4FF;
     margin-bottom: 18px;
-    white-space: pre-wrap;
-    word-break: break-all;
+    white-space: pre;
+    overflow: hidden;
   }}
   .fork-foot {{
     font-size: 11px;
@@ -1857,8 +1871,10 @@ make dashboard</pre>
   function renderGrid() {{
     const box = document.getElementById('grid-items');
     box.innerHTML = slides.map((s, i) => {{
+      const explicit = s.dataset.title;
       const h = s.querySelector('h1, h2');
-      const title = h ? h.textContent.trim() : `Slide ${{i + 1}}`;
+      const fallback = h ? h.innerHTML.replace(/<br\\s*\\/?>/gi, ' ').replace(/<[^>]+>/g, '').trim() : `Slide ${{i + 1}}`;
+      const title = explicit || fallback;
       return `<button class="grid-item ${{i === current ? 'cur' : ''}}" onclick="showSlide(${{i}}); toggleGrid();">
         <div class="gi-num">${{String(i + 1).padStart(2, '0')}} / ${{slides.length}}</div>
         <div class="gi-title">${{title}}</div>
@@ -1867,6 +1883,12 @@ make dashboard</pre>
   }}
 
   window.addEventListener('resize', fitSlides);
+  window.addEventListener('hashchange', () => {{
+    const h = parseInt(location.hash.replace('#', ''), 10);
+    if (Number.isFinite(h) && h - 1 !== current) {{
+      showSlide(h - 1);
+    }}
+  }});
   window.addEventListener('keydown', (e) => {{
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {{
       e.preventDefault(); nextSlide();
